@@ -1,0 +1,29 @@
+server:
+  port: 8081
+#  servlet:
+#    context-path: /product
+
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: "jdbc:mysql://localhost:3306/micro_product"
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: product-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        spring.json.trusted.packages: "*"
+#      properties:
+#        spring.json.trusted.packages: "manhnt.product.event"  # ← chỉ định package
+#        spring.json.value.default.type: manhnt.product.event.OrderCreatedEvent
